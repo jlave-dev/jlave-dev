@@ -364,7 +364,20 @@ function draw(now){
  if(animating||moving||mode!=='idle'||pending.length|| (audio&&pulses.some(v=>v>audio.currentTime+.7)))frame=requestAnimationFrame(draw)
 }
 function wake(){if(!frame){lastFrame=performance.now()-9;frame=requestAnimationFrame(draw)}}
-function resize(){const w=innerWidth,h=innerHeight;renderer.setSize(w,h,false);const half=Math.min(5.7,8*h/w);camera.left=-half*w/h;camera.right=-camera.left;camera.top=half;camera.bottom=-half;camera.updateProjectionMatrix();camera.updateMatrixWorld();wake()}
+function resize(){
+ const w=innerWidth,h=innerHeight;
+ renderer.setSize(w,h,false);
+ const half=Math.min(5.7,8*h/w),halfWidth=half*w/h;
+ const center=new T.Vector3();
+ if(w<=600||(h<=600&&matchMedia('(pointer: coarse)').matches)){
+  // Frame the midpoint of the outer control faces in camera space.
+  center.set(-1,(rest[quantTile]+rest[playTile])/2,0);
+  camera.worldToLocal(center);
+ }
+ camera.left=center.x-halfWidth;camera.right=center.x+halfWidth;
+ camera.top=center.y+half;camera.bottom=center.y-half;
+ camera.updateProjectionMatrix();camera.updateMatrixWorld();wake()
+}
 function follow(e){
  if(e.isPrimary===false)return;
  pointer.set(e.clientX/innerWidth*2-1,1-e.clientY/innerHeight*2);ray.setFromCamera(pointer,camera);ray.ray.intersectPlane(plane,hit);
