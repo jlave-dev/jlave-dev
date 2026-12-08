@@ -1,0 +1,13 @@
+{
+  "name": "jlave-dev",
+  "private": true,
+  "scripts": {
+    "build": "parcel build index.html --public-url / --dist-dir dist"
+  },
+  "dependencies": {
+    "three": "0.180.0"
+  },
+  "devDependencies": {
+    "parcel": "2.16.4"
+  }
+}

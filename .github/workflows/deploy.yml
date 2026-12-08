@@ -26,9 +26,8 @@ jobs:
         with:
           node-version: "20"
 
-      - name: Build with Parcel
-        # Using -y to automatically install parcel if needed
-        run: npx -y parcel build index.html --public-url / --dist-dir dist
+      - run: npm ci
+      - run: npm run build
 
       - name: Create CNAME
         run: echo "jlave.dev" > dist/CNAME

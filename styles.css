@@ -1,91 +1,17 @@
-body {
-	color: white;
-	font-family: 'Roboto Mono', 'Courier New', Courier, monospace;
-	margin: 0;
-	padding: 0;
-	position: relative;
-	min-height: 100vh;
-	background: linear-gradient(to bottom, #00003e, black);
-}
-
-header {
-	text-align: center;
-	padding: 50px 0 0;
-	position: relative;
-	z-index: 1;
-}
-
-header h1 {
-	margin: 0;
-	font-size: 3em;
-}
-
-header p {
-	font-size: 1.2em;
-}
-
-main {
-	padding: 20px;
-	max-width: 800px;
-	margin: 0 auto;
-	position: relative;
-	z-index: 1;
-}
-
-section {
-	margin-bottom: 40px;
-}
-
-section h2 {
-	font-size: 2em;
-	border-bottom: 1px solid white;
-	padding-bottom: 10px;
-}
-
-section ul {
-	list-style-type: none;
-	padding: 0;
-}
-
-section ul li {
-	margin: 10px 0;
-}
-
-footer {
-	text-align: center;
-	padding: 20px 0;
-	border-top: 1px solid white;
-}
-
-a {
-	color: white;
-}
-
-/* Star styles */
-#star-container {
-	position: fixed;
-	top: 0;
-	left: 0;
-	width: 100vw;
-	height: 100vh;
-	overflow: hidden;
-	z-index: 0;
-}
-
-.star {
-	position: absolute;
-	background-color: white;
-	border-radius: 50%;
-	opacity: 0.8;
-}
-
-/* Twinkle animation */
-@keyframes twinkle {
-	0%,
-	100% {
-		opacity: 0.8;
-	}
-	50% {
-		opacity: 0.3;
-	}
+*{box-sizing:border-box}
+body{margin:0;background:#071631;color:#fff9f1;font:500 16px system-ui,sans-serif}
+canvas,.shade{position:fixed;inset:0;width:100%;height:100%}
+canvas{touch-action:none}
+.shade{pointer-events:none;background:linear-gradient(0deg,#020b22e8 0%,#07112c63 33%,transparent 65%),linear-gradient(170deg,#07142b51,transparent 30%)}
+header,main{position:fixed;left:5vw;right:5vw;pointer-events:none}
+header{top:4vh;display:flex;align-items:center;justify-content:space-between}
+header img{width:48px;box-shadow:0 1px 8px #39032244}
+nav{display:flex;gap:4px;background:#301026e8;padding:3px;border-radius:6px}
+a{pointer-events:auto;color:inherit;padding:9px 12px;text-decoration:none;font-weight:650;font-size:14px}
+a:hover,a:focus-visible{background:#ff1685;border-radius:3px}
+main{bottom:6vh}
+h1{font-size:clamp(60px,10.5vw,156px);letter-spacing:-.085em;line-height:.95;margin:0}
+p{margin:14px 0 0;font-size:clamp(15px,1.7vw,23px)}
+@media(max-width:500px){header img{width:38px}
+a{padding:8px;font-size:13px}
 }

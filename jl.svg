@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="title">
+  <title id="title">JL</title>
+  <path fill="#ff1685" d="M0 0h128v128H0z"/>
+  <g fill="#fff">
+    <path d="M66 55h13v43c0 14-7 22-21 22-10 0-17-5-21-13l11-7c2 5 5 8 10 8s8-3 8-10z"/>
+    <path d="M86 55h13v52h22v12H86z"/>
+  </g>
+</svg>
