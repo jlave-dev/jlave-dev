@@ -276,7 +276,7 @@ function addSymbol(control,kind){
   geometry.morphAttributes[attribute]=[stopGeometry.getAttribute(attribute)];
  }
  const mesh=new T.Mesh(geometry,control.finish);
- mesh.position.y=1;
+ mesh.position.y=1;mesh.scale.set(1.1,1.24,1.1);
  control.root.add(mesh);
  return mesh;
 }
@@ -306,9 +306,9 @@ function animateControls(dt){
  dots.forEach((dot,i)=>{
   const x=i%4-1.5,z=Math.floor(i/4)-1.5;
   const outerX=Math.abs(x)>1,outerZ=Math.abs(z)>1;
-  const size=.053*Math.min(outerX?columns:1,outerZ?rows:1);
+  const size=.057*Math.min(outerX?columns:1,outerZ?rows:1);
   dot.visible=size>.0001;
-  dot.scale.set(size,size*.78,size);
+  dot.scale.set(size,size*.91,size);
   dot.position.set((outerX?Math.sign(x)*(.5+columns):x)*.15,.995,(outerZ?Math.sign(z)*(.5+rows):z)*.15);
  });
  return animating;
@@ -356,7 +356,7 @@ function draw(now){
   const control=controls.get(i);
   if(control){
    control.root.position.copy(dummy.position);control.root.quaternion.copy(dummy.quaternion);
-   control.finish.color.copy(color);
+   control.finish.color.copy(color).lerp(highlightColors[i],.22);
   }
  }
  updateGridLights();
