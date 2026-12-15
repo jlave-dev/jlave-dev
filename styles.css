@@ -6,8 +6,8 @@ canvas{touch-action:none}
 header,main{position:fixed;left:5vw;right:5vw;pointer-events:none}
 header{--logo-size:48px;top:4vh;display:flex;align-items:center;justify-content:space-between}
 header img{width:var(--logo-size);box-shadow:0 1px 8px #39032244}
-nav{display:flex;gap:4px;background:#07163199;height:var(--logo-size);padding:0 3px}
-a{display:flex;align-items:center;justify-content:center;line-height:1;gap:6px;white-space:nowrap;pointer-events:auto;color:inherit;padding:9px 12px;text-decoration:none;font-weight:650;font-size:14px}
+nav{display:flex;pointer-events:auto;gap:4px;background:#07163199;height:var(--logo-size)}
+a{display:flex;align-items:center;justify-content:center;line-height:1;gap:6px;white-space:nowrap;color:inherit;padding:9px 12px;text-decoration:none;font-weight:650;font-size:14px}
 a:hover,a:focus-visible{background:#ff1685}
 main{bottom:6vh}
 h1{font-size:clamp(60px,10.5vw,156px);letter-spacing:-.085em;line-height:.95;margin:0}
